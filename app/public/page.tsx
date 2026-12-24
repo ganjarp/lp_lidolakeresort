@@ -217,32 +217,28 @@ export default function PublicPage() {
           onClick={closeLightbox}
         >
           {lightboxImages.length > 1 && (
-            <button
-              className="lightbox-nav prev"
-              onClick={(e) => navigateLightbox(e, 'prev')}
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
+            <>
+              <button
+                type="button"
+                className="lightbox-zone prev"
+                aria-label="Gambar sebelumnya"
+                onClick={(e) => navigateLightbox(e, 'prev')}
+              />
+              <button
+                type="button"
+                className="lightbox-zone next"
+                aria-label="Gambar berikutnya"
+                onClick={(e) => navigateLightbox(e, 'next')}
+              />
+            </>
           )}
 
           <img
             src={lightboxImage}
             alt="Full view"
+            draggable={false}
             onClick={(e) => e.stopPropagation()}
           />
-
-          {lightboxImages.length > 1 && (
-            <button
-              className="lightbox-nav next"
-              onClick={(e) => navigateLightbox(e, 'next')}
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          )}
 
           <button
             className="lightbox-close"
