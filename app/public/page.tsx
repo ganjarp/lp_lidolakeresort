@@ -65,11 +65,8 @@ export default function PublicPage() {
   };
 
   const closeSheet = () => {
-    setIsClosingSheet(true);
-    setTimeout(() => {
-      setActiveSheet(null);
-      setIsClosingSheet(false);
-    }, 300);
+    setActiveSheet(null);
+    setIsClosingSheet(false);
   };
 
   const openLightbox = (images: LinkImage[], index: number) => {
@@ -112,7 +109,7 @@ export default function PublicPage() {
         <div className="app-content pb-12 flex flex-col items-center pt-16">
         
         {/* Avatar */}
-        <div className="mb-4 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+        <div className="mb-4">
           <div className="w-[100px] h-[100px] rounded-full bg-[#e6d5b8] flex items-center justify-center overflow-hidden p-1">
             <div className="w-full h-full rounded-full overflow-hidden">
               <img
@@ -128,7 +125,7 @@ export default function PublicPage() {
         </div>
 
         {/* Name */}
-        <div className="text-center mb-10 animate-fade-in w-full" style={{ animationDelay: '0.2s' }}>
+        <div className="text-center mb-10 w-full">
           <h1 className="text-xl font-bold text-white tracking-wide">
             {profile?.display_name || 'Lido Lake Resort'}
           </h1>
@@ -144,8 +141,7 @@ export default function PublicPage() {
           {links.map((item, index) => (
             <div
               key={item.id}
-              className="animate-slide-up"
-              style={{ animationDelay: `${0.3 + index * 0.06}s`, opacity: 0, animationFillMode: 'forwards' }}
+              className=""
             >
               {item.type === 'gallery' ? (
                 /* ── Gallery: Open Bottom Sheet ── */
@@ -154,7 +150,7 @@ export default function PublicPage() {
                   className="card-btn"
                 >
                   <span className="card-btn-text">{item.title}</span>
-                  <div className="card-dots">⋮</div>
+
                 </button>
               ) : (
                 /* ── Link: Open in same tab (no target="_blank") ── */
@@ -163,7 +159,7 @@ export default function PublicPage() {
                   className="card-btn"
                 >
                   <span className="card-btn-text">{item.title}</span>
-                  <div className="card-dots">⋮</div>
+
                 </a>
               )}
             </div>

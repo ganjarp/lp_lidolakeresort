@@ -141,6 +141,7 @@ body {
 .card-btn {
   display: flex;
   align-items: center;
+  justify-content: center;
   width: 100%;
   padding: 15px 18px;
   background: var(--gold-light);
@@ -154,7 +155,7 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   position: relative;
-  text-align: left;
+  text-align: center;
 }
 
 .card-btn:active {
@@ -165,7 +166,6 @@ body {
 .card-btn-text {
   flex: 1;
   text-align: center;
-  padding-right: 24px; /* offset for dots */
 }
 
 .card-dots {
@@ -185,7 +185,6 @@ body {
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
   z-index: 200;
-  animation: overlayIn 0.25s ease;
 }
 
 .sheet-container {
@@ -199,11 +198,6 @@ body {
   z-index: 201;
   display: flex;
   flex-direction: column;
-  animation: sheetUp 0.35s cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.sheet-container.closing {
-  animation: sheetDown 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
 .sheet-panel {
